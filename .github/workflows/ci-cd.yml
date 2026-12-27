@@ -31,7 +31,7 @@ jobs:
   deploy:
     needs: test
     # Only after a merge/push to main, never for pull requests
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     # Your on-prem VM: this replaces AWS Elastic Beanstalk
     runs-on: [self-hosted, linux, onprem-prod]
     concurrency: deploy-production
