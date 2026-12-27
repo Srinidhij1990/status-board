@@ -1,0 +1,10 @@
+body { font-family: system-ui, sans-serif; background: #f4f6f8; color: #1f2933; margin: 0; }
+main { max-width: 640px; margin: 40px auto; padding: 0 16px; }
+ul { list-style: none; padding: 0; }
+li { display: grid; grid-template-columns: 20px 1fr 130px 90px; align-items: center; background: #fff; padding: 14px; margin-bottom: 8px; border-radius: 8px; }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 12px; background: #dbeafe; }
+.badge.production { background: #dcfce7; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.up { background: #16a34a; }
+.dot.degraded { background: #d97706; }
+.dot.down { background: #dc2626; }

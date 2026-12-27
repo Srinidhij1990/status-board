@@ -1,0 +1,19 @@
+# Production environment (used by the self-hosted runner)
+name: status-board-prod
+
+services:
+  web:
+    image: status-board:${APP_VERSION:-local}
+    build:
+      context: .
+      args:
+        VITE_APP_ENV: production
+        VITE_APP_VERSION: ${APP_VERSION:-local}
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 5

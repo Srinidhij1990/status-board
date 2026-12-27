@@ -1,0 +1,50 @@
+name: CI-CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # GitHub-hosted Ubuntu machine: this replaces Travis CI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show which machine this is
+        run: grep PRETTY_NAME /etc/os-release
+
+      - name: Build the test image
+        run: docker build -f Dockerfile.dev -t status-board:test .
+
+      - name: Run unit tests
+        run: docker run --rm -e CI=true status-board:test npm test -- --run
+
+      - name: Check that the production image builds
+        run: docker build -t status-board:check .
+
+  deploy:
+    needs: test
+    # Only after a merge/push to main, never for pull requests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Your on-prem VM: this replaces AWS Elastic Beanstalk
+    runs-on: [self-hosted, linux, onprem-prod]
+    concurrency: deploy-production
+    env:
+      APP_VERSION: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the production image
+        run: docker compose -f docker-compose.prod.yml build
+
+      - name: Deploy and wait until healthy
+        run: docker compose -f docker-compose.prod.yml up -d --wait
+
+      - name: Smoke test
+        run: curl --fail --silent http://localhost:8080/healthz
