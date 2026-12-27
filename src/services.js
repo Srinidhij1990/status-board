@@ -5,4 +5,5 @@ export const services = [
   { name: 'Container Registry', owner: 'Platform Team', status: 'up' },
   { name: 'Kubernetes Cluster', owner: 'Infra Team', status: 'degraded' },
   { name: 'Monitoring', owner: 'SRE Team', status: 'up' },
+  { name: 'Artifact Repository', owner: 'Platform Team', status: 'up' },
 ]
